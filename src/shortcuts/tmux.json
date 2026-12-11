@@ -1,0 +1,137 @@
+
+{
+  "name": "tmux",
+  "categories": {
+    "Core Concepts": [
+      ["Session", "An independent workspace containing windows"],
+      ["Window", "A tab inside a session"],
+      ["Pane", "A split terminal inside a window"],
+      ["Prefix", "Ctrl+b by default; press before tmux key bindings"],
+      ["Prefix twice", "Send Ctrl+b to the running application"],
+      ["tmux ls", "List existing sessions"],
+      ["tmux new -s NAME", "Create a named session"],
+      ["tmux attach -t NAME", "Attach to an existing session"],
+      ["tmux kill-session -t NAME", "Kill a session"],
+      ["tmux kill-server", "Terminate the tmux server and all sessions"]
+    ],
+
+    "Sessions": [
+      ["Prefix + d", "Detach from current session"],
+      ["Prefix + s", "Display and select sessions"],
+      ["Prefix + $", "Rename current session"],
+      ["Prefix + (", "Switch to previous session"],
+      ["Prefix + )", "Switch to next session"],
+      ["Prefix + w", "Interactive window and session tree"],
+      ["tmux new -s NAME", "Create named session"],
+      ["tmux attach -t NAME", "Reattach to session"],
+      ["tmux attach -d -t NAME", "Attach and detach other clients"],
+      ["tmux switch -t NAME", "Switch to another session"],
+      ["tmux rename-session -t OLD NEW", "Rename a session"],
+      ["tmux kill-session -t NAME", "Close a specific session"]
+    ],
+
+    "Windows": [
+      ["Prefix + c", "Create new window"],
+      ["Prefix + ,", "Rename current window"],
+      ["Prefix + n", "Move to next window"],
+      ["Prefix + p", "Move to previous window"],
+      ["Prefix + 0-9", "Select window by index"],
+      ["Prefix + l", "Switch to last active window"],
+      ["Prefix + w", "Open interactive window tree"],
+      ["Prefix + &", "Close current window"],
+      ["Prefix + .", "Move window to another index"],
+      ["Prefix + f", "Find window by name"],
+      ["Prefix + '", "Prompt for a window index"]
+    ],
+
+    "Panes & Splits": [
+      ["Prefix + %", "Split pane vertically (left/right)"],
+      ["Prefix + \"", "Split pane horizontally (top/bottom)"],
+      ["Prefix + arrows", "Move to adjacent pane"],
+      ["Prefix + o", "Cycle through panes"],
+      ["Prefix + ;", "Switch to last active pane"],
+      ["Prefix + q", "Display pane numbers"],
+      ["Prefix + x", "Close current pane"],
+      ["Prefix + z", "Zoom or unzoom current pane"],
+      ["Prefix + !", "Convert pane into a separate window"],
+      ["Prefix + {", "Move pane left"],
+      ["Prefix + }", "Move pane right"],
+      ["Prefix + Space", "Cycle through pane layouts"],
+      ["Prefix + Ctrl+arrows", "Resize pane in small increments"],
+      ["Prefix + Alt+arrows", "Resize pane in larger increments"],
+      ["Prefix + q then number", "Select pane by displayed number"]
+    ],
+
+    "Copy Mode & Scrolling": [
+      ["Prefix + [", "Enter copy mode"],
+      ["q", "Exit copy mode"],
+      ["Space", "Start selection (vi mode)"],
+      ["Enter", "Copy selection (vi mode)"],
+      ["Prefix + ]", "Paste from tmux buffer"],
+      ["Prefix + =", "Choose and paste from buffer list"],
+      ["Prefix + PgUp", "Enter copy mode and scroll up"],
+      ["g", "Go to top of history (vi mode)"],
+      ["G", "Go to bottom of history (vi mode)"],
+      ["/", "Search forward in history (vi mode)"],
+      ["?", "Search backward in history (vi mode)"],
+      ["n / N", "Next / previous search match"],
+      ["Ctrl + u / Ctrl + d", "Scroll half a page up / down"]
+    ],
+
+    "Command Prompt & Information": [
+      ["Prefix + :", "Open tmux command prompt"],
+      ["Prefix + ?", "List all key bindings"],
+      ["Prefix + t", "Display a clock"],
+      ["Prefix + i", "Display pane information"],
+      ["Prefix + q", "Display pane indexes"],
+      ["tmux list-keys", "List all key bindings"],
+      ["tmux show-options -g", "Show global options"],
+      ["tmux show-window-options -g", "Show global window options"],
+      ["tmux display-message -p '#S'", "Print current session name"],
+      ["tmux display-message -p '#W'", "Print current window name"]
+    ],
+
+    "Configuration": [
+      ["~/.tmux.conf", "Main tmux configuration file"],
+      ["Prefix + :", "Open tmux command prompt"],
+      ["source-file ~/.tmux.conf", "Reload configuration"],
+      ["tmux source-file ~/.tmux.conf", "Reload configuration from shell"],
+      ["set -g prefix C-a", "Change prefix to Ctrl+a"],
+      ["set -g mouse on", "Enable mouse support"],
+      ["set -g history-limit 10000", "Increase scrollback history"],
+      ["set -g base-index 1", "Start window numbering at 1"],
+      ["setw -g pane-base-index 1", "Start pane numbering at 1"],
+      ["set -g renumber-windows on", "Automatically renumber windows"],
+      ["set -g status-position top", "Move status bar to top"],
+      ["set -g mode-keys vi", "Use vi-style copy mode"],
+      ["set -g escape-time 0", "Reduce Escape key delay"]
+    ],
+
+    "Useful Shell Commands": [
+      ["tmux", "Start or attach to default session"],
+      ["tmux new", "Create a new session"],
+      ["tmux new -s NAME", "Create named session"],
+      ["tmux new -s NAME -d", "Create detached session"],
+      ["tmux ls", "List sessions"],
+      ["tmux a", "Attach to most recent available session"],
+      ["tmux a -t NAME", "Attach to named session"],
+      ["tmux kill-session -t NAME", "Kill named session"],
+      ["tmux kill-server", "Stop all tmux sessions"],
+      ["tmux has-session -t NAME", "Check whether session exists"],
+      ["tmux capture-pane -p", "Print current pane contents"],
+      ["tmux capture-pane -S -100 -p", "Print last 100 history lines"]
+    ],
+
+    "Common Workflows": [
+      ["tmux new -s development", "Create development workspace"],
+      ["Prefix + %", "Split into editor and terminal"],
+      ["Prefix + \"", "Split into upper and lower panes"],
+      ["Prefix + z", "Temporarily maximize current pane"],
+      ["Prefix + d", "Detach and leave processes running"],
+      ["tmux attach -t development", "Return to development workspace"],
+      ["Prefix + w", "Browse sessions and windows"],
+      ["Prefix + x", "Close a pane"],
+      ["exit", "Close current shell and its pane"]
+    ]
+  }
+}

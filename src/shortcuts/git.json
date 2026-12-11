@@ -1,0 +1,126 @@
+{
+  "name": "git",
+  "categories": {
+    "Setup & Config": [
+      ["git init", "Create a new repository"],
+      ["git clone URL", "Clone a repository"],
+      ["git clone --depth 1 URL", "Shallow clone, latest commit only"],
+      ["git config --global user.name \"N\"", "Set your name"],
+      ["git config --global user.email \"E\"", "Set your email"],
+      ["git config --global init.defaultBranch main", "Default branch name"],
+      ["git config --global pull.rebase true", "Rebase instead of merge on pull"],
+      ["git config --global alias.st status", "Create an alias"],
+      ["git config --list --show-origin", "Show all settings and where they come from"]
+    ],
+
+    "Stage & Commit": [
+      ["git status -sb", "Short status with branch info"],
+      ["git add -p", "Stage changes interactively, hunk by hunk"],
+      ["git add -A", "Stage everything, including deletions"],
+      ["git restore --staged FILE", "Unstage a file"],
+      ["git commit -m \"msg\"", "Commit staged changes"],
+      ["git commit -am \"msg\"", "Commit all tracked changes"],
+      ["git commit --amend", "Edit the last commit"],
+      ["git commit --amend --no-edit", "Add staged changes to the last commit"],
+      ["git commit --fixup SHA", "Create a fixup commit for autosquash"]
+    ],
+
+    "Branches": [
+      ["git branch", "List local branches"],
+      ["git branch -vv", "List branches with upstream and last commit"],
+      ["git switch BRANCH", "Switch to a branch"],
+      ["git switch -c BRANCH", "Create and switch to a new branch"],
+      ["git switch -", "Switch to the previous branch"],
+      ["git branch -m NEW", "Rename the current branch"],
+      ["git branch -d BRANCH", "Delete a merged branch"],
+      ["git branch -D BRANCH", "Force-delete a branch"],
+      ["git branch --merged", "List branches already merged"]
+    ],
+
+    "Merge & Rebase": [
+      ["git merge BRANCH", "Merge a branch into the current one"],
+      ["git merge --no-ff BRANCH", "Always create a merge commit"],
+      ["git merge --abort", "Abort a conflicted merge"],
+      ["git rebase BRANCH", "Replay current commits on top of BRANCH"],
+      ["git rebase -i HEAD~N", "Interactively edit the last N commits"],
+      ["git rebase -i --autosquash", "Apply fixup and squash commits"],
+      ["git rebase --continue", "Continue after resolving conflicts"],
+      ["git rebase --abort", "Abort the rebase"],
+      ["git cherry-pick SHA", "Apply one commit onto the current branch"]
+    ],
+
+    "Remotes": [
+      ["git remote -v", "List remotes"],
+      ["git remote add NAME URL", "Add a remote"],
+      ["git fetch --all --prune", "Fetch all remotes, drop deleted branches"],
+      ["git pull --rebase", "Fetch and rebase local commits"],
+      ["git push -u origin BRANCH", "Push and set upstream"],
+      ["git push --force-with-lease", "Safer force push"],
+      ["git push origin --delete BRANCH", "Delete a remote branch"],
+      ["git push --tags", "Push all tags"]
+    ],
+
+    "Inspect": [
+      ["git log --oneline --graph --all", "Compact branch graph"],
+      ["git log -p FILE", "History of a file with diffs"],
+      ["git log -S\"text\"", "Commits that added or removed text"],
+      ["git log --author=\"name\"", "Commits by an author"],
+      ["git show SHA", "Show one commit"],
+      ["git diff", "Unstaged changes"],
+      ["git diff --staged", "Staged changes"],
+      ["git diff A..B", "Difference between two refs"],
+      ["git blame FILE", "Who last changed each line"],
+      ["git shortlog -sn", "Commit counts per author"]
+    ],
+
+    "Undo": [
+      ["git restore FILE", "Discard unstaged changes in a file"],
+      ["git reset --soft HEAD~1", "Undo last commit, keep changes staged"],
+      ["git reset --mixed HEAD~1", "Undo last commit, keep changes unstaged"],
+      ["git reset --hard HEAD~1", "Undo last commit and discard changes"],
+      ["git revert SHA", "New commit that undoes a commit"],
+      ["git clean -fd", "Delete untracked files and folders"],
+      ["git clean -nd", "Dry run of clean"],
+      ["git reflog", "History of where HEAD has been"],
+      ["git reset --hard HEAD@{N}", "Recover a state from the reflog"]
+    ],
+
+    "Stash": [
+      ["git stash", "Stash tracked changes"],
+      ["git stash -u", "Stash including untracked files"],
+      ["git stash push -m \"msg\"", "Stash with a message"],
+      ["git stash list", "List stashes"],
+      ["git stash pop", "Apply the latest stash and drop it"],
+      ["git stash apply stash@{N}", "Apply a stash and keep it"],
+      ["git stash drop stash@{N}", "Delete a stash"]
+    ],
+
+    "Tags": [
+      ["git tag", "List tags"],
+      ["git tag NAME", "Lightweight tag"],
+      ["git tag -a NAME -m \"msg\"", "Annotated tag"],
+      ["git push origin NAME", "Push one tag"],
+      ["git tag -d NAME", "Delete a local tag"]
+    ],
+
+    "Worktrees & Submodules": [
+      ["git worktree add ../DIR BRANCH", "Check out a branch in another folder"],
+      ["git worktree list", "List worktrees"],
+      ["git worktree remove ../DIR", "Remove a worktree"],
+      ["git submodule add URL", "Add a submodule"],
+      ["git submodule update --init --recursive", "Fetch submodules"],
+      ["git clone --recurse-submodules URL", "Clone with submodules"]
+    ],
+
+    "Debug & Maintenance": [
+      ["git bisect start", "Begin a binary search for a bad commit"],
+      ["git bisect bad", "Mark the current commit as bad"],
+      ["git bisect good SHA", "Mark a commit as good"],
+      ["git bisect reset", "End the bisect"],
+      ["git gc", "Clean up and compress the repository"],
+      ["git fsck", "Check repository integrity"],
+      ["git grep \"text\"", "Search tracked files"],
+      ["git ls-files", "List tracked files"]
+    ]
+  }
+}

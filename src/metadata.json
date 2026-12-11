@@ -1,0 +1,9 @@
+{
+    "uuid": "reference@mateo-496.github.io",
+    "name": "Reference",
+    "description": "Quick-access cheat sheets (tmux, vim, git, linux) in the top bar. Click a shortcut to copy it. Add your own as JSON files.",
+    "shell-version": ["46", "47", "48", "49", "50"],
+    "url": "https://github.com/mateo-496/gnome-reference",
+    "settings-schema": "org.gnome.shell.extensions.reference",
+    "version-name": "1.1.0"
+}

@@ -1,0 +1,176 @@
+{
+  "name": "linux (Fedora 44)",
+  "categories": {
+    "DNF5 Packages": [
+      ["dnf install PKG", "Install a package"],
+      ["dnf remove PKG", "Remove a package"],
+      ["dnf upgrade", "Update all packages"],
+      ["dnf search TERM", "Search packages"],
+      ["dnf info PKG", "Show package details"],
+      ["dnf provides /path/file", "Which package owns a file"],
+      ["dnf repoquery --installed", "List installed packages"],
+      ["dnf autoremove", "Remove unneeded dependencies"],
+      ["dnf history list", "Transaction history"],
+      ["dnf history undo N", "Undo transaction N"],
+      ["dnf group list", "List package groups"],
+      ["dnf group install NAME", "Install a group"],
+      ["dnf clean all", "Clear the cache"],
+      ["dnf needs-restarting -r", "Is a reboot needed"]
+    ],
+
+    "Repos & Upgrades": [
+      ["dnf repolist", "List enabled repos"],
+      ["dnf copr enable USER/PROJ", "Enable a Copr repo"],
+      ["dnf config-manager addrepo --from-repofile=URL", "Add a repo from a .repo file"],
+      ["dnf config-manager setopt REPO.enabled=0", "Disable a repo"],
+      ["dnf system-upgrade download --releasever=N", "Download a release upgrade"],
+      ["dnf offline reboot", "Reboot to apply the upgrade"],
+      ["rpm -qa", "List installed RPMs"],
+      ["rpm -qf /path/file", "Which RPM owns a file"],
+      ["rpm -ql PKG", "Files in a package"],
+      ["flatpak install flathub APP", "Install a Flatpak"],
+      ["flatpak update", "Update Flatpaks"]
+    ],
+
+    "Files & Navigation": [
+      ["ls -lah", "Long list, hidden files, readable sizes"],
+      ["cd -", "Go to the previous directory"],
+      ["pwd", "Print working directory"],
+      ["cp -r SRC DST", "Copy recursively"],
+      ["mv SRC DST", "Move or rename"],
+      ["rm -rf DIR", "Delete recursively (careful)"],
+      ["mkdir -p a/b/c", "Create nested directories"],
+      ["ln -s TARGET LINK", "Create a symlink"],
+      ["tree -L 2", "Directory tree, two levels"],
+      ["du -sh *", "Size of each item here"],
+      ["df -h", "Disk usage per filesystem"],
+      ["stat FILE", "File metadata"]
+    ],
+
+    "Search & Text": [
+      ["find . -name \"*.txt\"", "Find files by name"],
+      ["find . -mtime -1", "Files modified in the last day"],
+      ["grep -rn \"text\" .", "Search file contents recursively"],
+      ["rg \"text\"", "Fast search with ripgrep"],
+      ["fd NAME", "Fast file find with fd"],
+      ["sed -i 's/a/b/g' FILE", "Replace in place"],
+      ["awk '{print $1}' FILE", "Print the first column"],
+      ["sort | uniq -c | sort -rn", "Count and rank lines"],
+      ["head -n N / tail -n N", "First or last N lines"],
+      ["tail -f FILE", "Follow a file as it grows"],
+      ["wc -l FILE", "Count lines"],
+      ["xargs", "Build commands from stdin"]
+    ],
+
+    "Permissions & Users": [
+      ["chmod 755 FILE", "rwx for owner, rx for others"],
+      ["chmod +x FILE", "Make executable"],
+      ["chown USER:GROUP FILE", "Change owner and group"],
+      ["sudo -i", "Root shell"],
+      ["id", "Your user and groups"],
+      ["useradd -m USER", "Create a user with a home"],
+      ["usermod -aG GROUP USER", "Add a user to a group"],
+      ["passwd USER", "Set a password"],
+      ["umask", "Show default permission mask"]
+    ],
+
+    "Processes": [
+      ["ps aux", "All processes"],
+      ["top / htop / btop", "Live process viewers"],
+      ["kill PID", "Ask a process to stop (SIGTERM)"],
+      ["kill -9 PID", "Force kill (SIGKILL)"],
+      ["pkill NAME", "Kill by name"],
+      ["pgrep -a NAME", "Find PIDs by name"],
+      ["Ctrl+C", "Interrupt the foreground job"],
+      ["Ctrl+Z", "Suspend the foreground job"],
+      ["bg / fg", "Resume a job in background or foreground"],
+      ["jobs", "List shell jobs"],
+      ["nohup CMD &", "Run immune to hangups"],
+      ["lsof -i :PORT", "What is using a port"]
+    ],
+
+    "systemd & Logs": [
+      ["systemctl status UNIT", "Unit status"],
+      ["systemctl start|stop|restart UNIT", "Control a unit"],
+      ["systemctl enable --now UNIT", "Enable at boot and start now"],
+      ["systemctl disable UNIT", "Don't start at boot"],
+      ["systemctl --user ...", "Manage user units"],
+      ["systemctl list-units --failed", "Failed units"],
+      ["systemctl daemon-reload", "Reload unit files"],
+      ["journalctl -u UNIT -f", "Follow a unit's logs"],
+      ["journalctl -b -p err", "Errors since this boot"],
+      ["journalctl --since \"1 hour ago\"", "Recent logs"],
+      ["systemctl reboot / poweroff", "Reboot or shut down"],
+      ["systemd-analyze blame", "Slowest units at boot"]
+    ],
+
+    "Network": [
+      ["ip -br a", "Brief address list"],
+      ["ip route", "Routing table"],
+      ["ss -tulpn", "Listening sockets and owners"],
+      ["nmcli device status", "NetworkManager devices"],
+      ["nmcli dev wifi list", "Visible Wi-Fi networks"],
+      ["nmcli dev wifi connect SSID --ask", "Connect to Wi-Fi"],
+      ["ping -c 4 HOST", "Test reachability"],
+      ["dig HOST", "DNS lookup"],
+      ["resolvectl status", "DNS resolver state"],
+      ["curl -I URL", "Fetch only headers"],
+      ["curl -O URL", "Download a file"],
+      ["ssh USER@HOST", "Remote shell"],
+      ["scp SRC USER@HOST:DST", "Copy over SSH"],
+      ["rsync -avP SRC DST", "Sync with progress"]
+    ],
+
+    "Firewall & SELinux": [
+      ["firewall-cmd --list-all", "Show active zone rules"],
+      ["firewall-cmd --add-service=http --permanent", "Allow a service"],
+      ["firewall-cmd --add-port=8080/tcp --permanent", "Open a port"],
+      ["firewall-cmd --reload", "Apply permanent rules"],
+      ["getenforce", "SELinux mode"],
+      ["sudo setenforce 0|1", "Permissive or enforcing until reboot"],
+      ["ls -Z FILE", "Show SELinux context"],
+      ["restorecon -Rv PATH", "Reset default contexts"],
+      ["semanage fcontext -a -t TYPE 'PATH(/.*)?'", "Add a context rule"],
+      ["ausearch -m avc -ts recent", "Recent SELinux denials"],
+      ["sealert -a /var/log/audit/audit.log", "Explain denials"]
+    ],
+
+    "Disks & Hardware": [
+      ["lsblk -f", "Block devices and filesystems"],
+      ["blkid", "UUIDs and types"],
+      ["mount / umount", "Mount or unmount a filesystem"],
+      ["findmnt", "Tree of mounts"],
+      ["btrfs filesystem usage /", "Btrfs space breakdown"],
+      ["btrfs subvolume list /", "List subvolumes"],
+      ["lspci / lsusb", "PCI and USB devices"],
+      ["lscpu", "CPU info"],
+      ["free -h", "Memory usage"],
+      ["sensors", "Temperatures"],
+      ["fwupdmgr update", "Update firmware"],
+      ["sudo dmesg -T", "Kernel messages with timestamps"]
+    ],
+
+    "Archives & Compression": [
+      ["tar -czf OUT.tar.gz DIR", "Create a gzip tarball"],
+      ["tar -xzf FILE.tar.gz", "Extract a gzip tarball"],
+      ["tar -xf FILE", "Extract, format auto-detected"],
+      ["tar -tf FILE", "List archive contents"],
+      ["zip -r OUT.zip DIR", "Create a zip"],
+      ["unzip FILE.zip", "Extract a zip"],
+      ["xz -T0 FILE", "Compress with xz, all cores"],
+      ["zstd FILE", "Compress with zstd"]
+    ],
+
+    "Shell (bash) Shortcuts": [
+      ["Ctrl+R", "Search command history"],
+      ["Ctrl+A / Ctrl+E", "Start or end of line"],
+      ["Ctrl+W", "Delete the previous word"],
+      ["Ctrl+U / Ctrl+K", "Delete to start or end of line"],
+      ["Ctrl+L", "Clear the screen"],
+      ["Alt+.", "Insert last argument of previous command"],
+      ["!!", "Repeat the last command"],
+      ["sudo !!", "Repeat the last command as root"],
+      ["Tab Tab", "Show completions"]
+    ]
+  }
+}

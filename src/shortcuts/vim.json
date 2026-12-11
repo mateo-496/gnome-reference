@@ -1,0 +1,190 @@
+
+{
+  "name": "Vim",
+  "categories": {
+    "Modes": [
+      ["Esc", "Return to Normal mode"],
+      ["i", "Insert before cursor"],
+      ["a", "Insert after cursor"],
+      ["I", "Insert at first non-blank character"],
+      ["A", "Insert at end of line"],
+      ["o", "Open new line below"],
+      ["O", "Open new line above"],
+      ["v", "Visual character selection"],
+      ["V", "Visual line selection"],
+      ["Ctrl + v", "Visual block selection"],
+      [":", "Enter Command-line mode"]
+    ],
+
+    "Navigation": [
+      ["h / j / k / l", "Left / down / up / right"],
+      ["w / b / e", "Next word / previous word / end of word"],
+      ["W / B", "Next / previous whitespace-delimited WORD"],
+      ["0", "Go to column 1"],
+      ["^", "Go to first non-blank character"],
+      ["$", "Go to end of line"],
+      ["gg", "Go to first line of file"],
+      ["G", "Go to last line of file"],
+      ["{number}G", "Go to specific line, e.g. 42G"],
+      ["%", "Jump between matching brackets"],
+      ["Ctrl + d", "Scroll down half a screen"],
+      ["Ctrl + u", "Scroll up half a screen"],
+      ["zz", "Center cursor line"],
+      ["zt", "Put cursor line at top"],
+      ["zb", "Put cursor line at bottom"]
+    ],
+
+    "Search": [
+      ["/text", "Search forward"],
+      ["?text", "Search backward"],
+      ["n", "Go to next match"],
+      ["N", "Go to previous match"],
+      ["*", "Search forward for word under cursor"],
+      ["#", "Search backward for word under cursor"],
+      [":noh", "Clear search highlighting"],
+      [":set hlsearch", "Enable search highlighting"]
+    ],
+
+    "Operators": [
+      ["d", "Delete; e.g. dw deletes to next word"],
+      ["c", "Change: delete and enter Insert mode"],
+      ["y", "Yank (copy)"],
+      [">", "Indent in Visual mode"],
+      ["<", "Unindent in Visual mode"],
+      ["g~", "Toggle case"],
+      ["dd", "Delete current line"],
+      ["D / d$", "Delete to end of line"],
+      ["C / c$", "Change to end of line"],
+      ["dG", "Delete to end of file"],
+      ["3dw", "Delete 3 words"],
+      ["5dd", "Delete 5 lines"],
+      ["y$", "Yank to end of line"]
+    ],
+
+    "Text Objects": [
+      ["iw", "Inner word"],
+      ["aw", "A word including surrounding whitespace"],
+      ["i\"", "Inside double quotes"],
+      ["a\"", "Around double quotes"],
+      ["i(", "Inside parentheses"],
+      ["a(", "Around parentheses"],
+      ["i{", "Inside braces"],
+      ["a{", "Around braces"],
+      ["it", "Inside HTML/XML tag"],
+      ["at", "Around HTML/XML tag"],
+      ["ciw", "Change inner word"],
+      ["diw", "Delete inner word"],
+      ["yiw", "Yank inner word"],
+      ["ci\"", "Change inside double quotes"],
+      ["di\"", "Delete inside double quotes"]
+    ],
+
+    "Editing": [
+      ["r{char}", "Replace one character"],
+      ["R", "Enter Replace mode (overwrite text)"],
+      ["s", "Substitute character and enter Insert mode"],
+      ["S", "Substitute whole line and enter Insert mode"],
+      ["J", "Join current line with next line"],
+      ["x", "Delete character under cursor"],
+      ["X", "Delete character before cursor"],
+      [".", "Repeat last change"],
+      ["u", "Undo"],
+      ["Ctrl + r", "Redo"]
+    ],
+
+    "Registers & Clipboard": [
+      ["yy", "Yank current line"],
+      ["3yy", "Yank 3 lines"],
+      ["yw", "Yank to next word"],
+      ["yiw", "Yank inner word"],
+      ["p", "Put after cursor (below line if linewise)"],
+      ["P", "Put before cursor (above line if linewise)"],
+      ["\"ayy", "Yank line into register a"],
+      ["\"ap", "Put from register a"],
+      [":reg", "Show registers"],
+      ["\"+y", "Yank into system clipboard"],
+      ["\"+p", "Put from system clipboard"],
+      ["\"*y", "Yank into Linux primary selection"],
+      ["\"*p", "Put from Linux primary selection"],
+      ["dd", "Delete line; deleted text can also be put with p"]
+    ],
+
+    "Visual & Block Editing": [
+      ["v", "Select characters"],
+      ["V", "Select whole lines"],
+      ["Ctrl + v", "Select rectangular block"],
+      ["o", "Move cursor to other end of selection"],
+      ["d", "Delete selection"],
+      ["y", "Yank selection"],
+      ["c", "Change selection"],
+      [">", "Indent selection"],
+      ["<", "Unindent selection"],
+      ["I then text, Esc", "Insert at start of selected block on all lines"],
+      ["gv", "Reselect previous Visual selection"]
+    ],
+
+    "Search & Replace": [
+      [":%s/old/new/g", "Replace all occurrences in file"],
+      [":%s/old/new/gc", "Replace all with confirmation"],
+      [":s/old/new/g", "Replace on current line"],
+      [":10,30s/old/new/g", "Replace in lines 10 through 30"],
+      [":g/TODO/d", "Delete every line matching TODO"],
+      [":v/TODO/d", "Delete every line not matching TODO"],
+      [":!command", "Run shell command, e.g. :!make"]
+    ],
+
+    "Files & Saving": [
+      [":w", "Save file"],
+      [":q", "Quit"],
+      [":wq", "Save and quit"],
+      [":x", "Save and quit if modified"],
+      [":q!", "Quit without saving changes"],
+      [":e file", "Open or edit a file"],
+      [":e!", "Reload file and discard unsaved changes"],
+      [":saveas file", "Save current file under a new name"],
+      [":r file", "Insert file contents below cursor"]
+    ],
+
+    "Windows & Buffers": [
+      [":split", "Create horizontal split"],
+      [":vsplit", "Create vertical split"],
+      ["Ctrl + w h", "Move to left split"],
+      ["Ctrl + w j", "Move to lower split"],
+      ["Ctrl + w k", "Move to upper split"],
+      ["Ctrl + w l", "Move to right split"],
+      ["Ctrl + w w", "Cycle through splits"],
+      ["Ctrl + w q", "Close current split"],
+      ["Ctrl + w =", "Equalize split sizes"],
+      [":bn", "Next buffer"],
+      [":bp", "Previous buffer"],
+      [":buffers", "List buffers"]
+    ],
+
+    "Macros": [
+      ["qa", "Start recording into register a"],
+      ["q", "Stop recording"],
+      ["@a", "Execute macro a"],
+      ["@@", "Repeat last macro"],
+      ["10@a", "Execute macro a 10 times"],
+      ["qA", "Append recording to register a"]
+    ],
+
+    "Marks & Jumps": [
+      ["ma", "Set mark a at cursor"],
+      ["'a", "Jump to mark a (line start)"],
+      ["`a", "Jump to mark a (exact position)"],
+      ["Ctrl + o", "Jump backward through jump list"],
+      ["Ctrl + i", "Jump forward through jump list"],
+      ["gd", "Go to local declaration (language support dependent)"],
+      ["gf", "Open file path under cursor"],
+      ["K", "Look up keyword under cursor"]
+    ],
+
+    "Configuration & Tips": [
+      [":set number", "Show absolute line numbers"],
+      [":set relativenumber", "Show relative line numbers"],
+      ["vimtutor", "Launch interactive Vim tutorial"],
+      ["vim --version | grep clipboard", "Check clipboard support"]
+    ]
+  }
+}
